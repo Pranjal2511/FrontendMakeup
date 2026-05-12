@@ -1,35 +1,35 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 export default function Login() {
-  const [userId, setUserId] = useState('admin');
-  const [password, setPassword] = useState('1234');
-  const [error, setError] = useState('');
+  const [userId, setUserId] = useState("admin");
+  const [password, setPassword] = useState("1234");
+  const [error, setError] = useState("");
   const [rememberMe, setRememberMe] = useState(true);
   const navigate = useNavigate();
   const { login } = useAuth();
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setError('');
+    setError("");
 
     if (!userId || !password) {
-      setError('Please fill in all fields.');
+      setError("Please fill in all fields.");
       return;
     }
 
     if (login(userId, password)) {
       if (rememberMe) {
-        localStorage.setItem('loginUserId', userId);
-        localStorage.setItem('loginPassword', password);
+        localStorage.setItem("loginUserId", userId);
+        localStorage.setItem("loginPassword", password);
       } else {
-        localStorage.removeItem('loginUserId');
-        localStorage.removeItem('loginPassword');
+        localStorage.removeItem("loginUserId");
+        localStorage.removeItem("loginPassword");
       }
-      navigate('/');
+      navigate("/");
     } else {
-      setError('Invalid credentials. Please use admin/1234');
+      setError("Invalid credentials. Please use admin/1234");
     }
   };
 
@@ -37,7 +37,9 @@ export default function Login() {
     <div className="login-container">
       <div className="login-card">
         <div className="login-header">
-          <h1>Event<span>Manager</span></h1>
+          <h1>
+            Event<span>Manager</span>
+          </h1>
           <p>Sign in to your account</p>
         </div>
 
@@ -66,15 +68,26 @@ export default function Login() {
             />
           </div>
 
-          <div className="form-group" style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 }}>
+          <div
+            className="form-group"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              marginTop: 8,
+            }}
+          >
             <input
               type="checkbox"
               id="rememberMe"
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
-              style={{ cursor: 'pointer' }}
+              style={{ cursor: "pointer" }}
             />
-            <label htmlFor="rememberMe" style={{ cursor: 'pointer', margin: 0, fontSize: '0.9rem' }}>
+            <label
+              htmlFor="rememberMe"
+              style={{ cursor: "pointer", margin: 0, fontSize: "0.9rem" }}
+            >
               Remember me
             </label>
           </div>
@@ -92,8 +105,6 @@ export default function Login() {
           <div className="login-divider">
             <span>or</span>
           </div>
-
-          
         </form>
 
         <div className="login-footer">
